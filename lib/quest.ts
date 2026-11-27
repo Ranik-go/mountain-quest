@@ -37,7 +37,7 @@ export const QUEST_CONFIG = {
   googleSheetUrl: 'https://docs.google.com/spreadsheets/d/1DQz49IG2AgZlzD7CJvJJdsyUTY0LACUxw3nC2iw0W_g/edit?gid=0#gid=0',
 }
 
-export const TOTAL_CHECKPOINTS = 6
+export const TOTAL_CHECKPOINTS = 5
 
 // ---------------------------------------------------------------------------
 // Dropdown data (IIT Mandi). These are editable lists; adjust as needed.
@@ -166,7 +166,6 @@ export const CHECKPOINT_LABELS = [
   'Hidden Path',
   'Challenge Zone',
   'Summit Reflection',
-  'Unlock the Summit',
 ]
 
 // Nice human date, e.g. "Wed, 8 Jul 2026"
