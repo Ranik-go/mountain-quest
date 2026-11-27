@@ -21,13 +21,10 @@ export function CompleteScreen({ data }: { data: QuestData }) {
           In-Person Expedition Briefing
         </p>
         <p className="mt-3 font-serif text-2xl text-foreground">
-          {QUEST_CONFIG.summitLocation}
+          Applied Congnitive Science (ACS) Lab, 4th Floor, A18 Building, North Campus, IIT Mandi.
         </p>
       </div>
 
-      <p className="mt-8 text-sm text-muted-foreground">
-        You can safely close this page now — your expedition is complete. See you at basecamp!
-      </p>
     </section>
   )
 }
