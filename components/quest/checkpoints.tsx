@@ -263,7 +263,13 @@ export function Checkpoint4({ data, update, errors, onContinue, onBack }: StepPr
   )
 }
 
-export function Checkpoint5({ data, update, onContinue, onBack }: StepProps) {
+export function Checkpoint5({
+  data,
+  update,
+  onContinue,
+  onBack,
+  submitting = false,
+}: StepProps & { submitting?: boolean }) {
   return (
     <CheckpointShell
       index={5}
@@ -272,7 +278,8 @@ export function Checkpoint5({ data, update, onContinue, onBack }: StepProps) {
       intro="End the quest with a memorable line."
       onContinue={onContinue}
       onBack={onBack}
-      continueLabel="Approach the summit"
+      continueLabel="Complete My Quest"
+      submitting={submitting}
     >
       <TextArea
         id="summit_reflection"
