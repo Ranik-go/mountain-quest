@@ -78,20 +78,38 @@ export default function Page() {
       if (!data.institute_email.trim()) e.institute_email = 'We need a way to reach you.'
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.institute_email.trim()))
         e.institute_email = 'That email doesn\u2019t look quite right.'
-      if (!data.phone_number.trim()) e.phone_number = 'Add a number so we can reach you.'
+      if (!data.phone_number.trim()) e.phone_number = 'Add a phone number so we can reach you.'
       if (!data.department.trim()) e.department = 'Tell us your department or school.'
       if (!data.degree.trim()) e.degree = 'Tell us your degree.'
       if (!data.specialisation.trim()) e.specialisation = 'Tell us your specialisation.'
       if (!data.year_of_study) e.year_of_study = 'Pick your year.'
     }
+    if (current === 2) {
+      if (!data.day_start_place.trim()) e.day_start_place = 'Tell us where you usually start your day.'
+      if (!data.personal_base.trim()) e.personal_base = 'Tell us what place feels like your personal base.'
+      if (!data.news_source.trim()) e.news_source = 'Tell us how you hear about campus news.'
+      if (!data.busy_trigger.trim()) e.busy_trigger = 'Tell us what makes your day feel busy.'
+      if (!data.stay_on_track.trim()) e.stay_on_track = 'Tell us what helps you stay on track.'
+    }
     if (current === 3) {
       if (!data.hostel) e.hostel = 'Choose your basecamp.'
       if (!data.room_no.trim()) e.room_no = 'Add your tent number.'
       if (!data.mess) e.mess = 'Choose where you refuel.'
+      if (!data.food_spot.trim()) e.food_spot = 'Tell us your favourite eating spot.'
+      if (data.clubs.length === 0) e.clubs = 'Add at least one club or group (or type "None").'
     }
     if (current === 4) {
       if (data.courses.length === 0) e.courses = 'Add at least one peak you\u2019re climbing.'
       if (!data.faculty_advisor.trim()) e.faculty_advisor = 'Name your basecamp guide.'
+      if (!data.toughest_course.trim()) e.toughest_course = 'Name your toughest course this semester.'
+      if (!data.group_assignment_style.trim()) e.group_assignment_style = 'Tell us how you handle group assignments.'
+      if (!data.help_source.trim()) e.help_source = 'Tell us who helps you when you get stuck.'
+      if (!data.semester_word.trim()) e.semester_word = 'Add a word describing your semester.'
+      if (!data.questing_pack_gear.trim()) e.questing_pack_gear = 'Tell us the software and tools you use.'
+      if (!data.dream_kingdom.trim()) e.dream_kingdom = 'Tell us your dream company or organization.'
+    }
+    if (current === 5) {
+      if (!data.summit_reflection.trim()) e.summit_reflection = 'Please share your reflection before completing your quest.'
     }
     return e
   }
@@ -115,6 +133,11 @@ export default function Page() {
   }
 
   async function confirmSummit() {
+    const e = validate(5)
+    if (Object.values(e).some(Boolean)) {
+      setErrors(e)
+      return
+    }
     setSubmitting(true)
     if (supabase) {
       try {
