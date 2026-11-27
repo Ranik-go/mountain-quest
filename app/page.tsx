@@ -16,7 +16,6 @@ import {
   Checkpoint4,
   Checkpoint5,
 } from '@/components/quest/checkpoints'
-import { Summit } from '@/components/quest/summit'
 import { CompleteScreen } from '@/components/quest/complete-screen'
 import { supabase } from '@/lib/supabase'
 
@@ -238,18 +237,16 @@ export default function Page() {
             <Checkpoint4 data={data} update={update} errors={errors} onContinue={goNext} onBack={goBack} />
           )}
           {step === 5 && (
-            <Checkpoint5 data={data} update={update} errors={errors} onContinue={goNext} onBack={goBack} />
-          )}
-          {step === 6 && (
-            <Summit
+            <Checkpoint5
               data={data}
               update={update}
-              onConfirm={confirmSummit}
+              errors={errors}
+              onContinue={confirmSummit}
               onBack={goBack}
               submitting={submitting}
             />
           )}
-          {step === 7 && <CompleteScreen data={data} />}
+          {step === 6 && <CompleteScreen data={data} />}
         </div>
 
       </div>
