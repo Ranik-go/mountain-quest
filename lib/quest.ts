@@ -31,7 +31,7 @@ export const QUEST_CONFIG = {
   capacityPerSlot: 1,
 
   // Where the summit takes place.
-  summitLocation: 'ACSLab, IIT Mandi',
+  summitLocation: 'ACSLab, 4th floor, A18 building, North campus, IIT Mandi',
 
   // Google Sheet URL for slot selection
   googleSheetUrl: 'https://docs.google.com/spreadsheets/d/1DQz49IG2AgZlzD7CJvJJdsyUTY0LACUxw3nC2iw0W_g/edit?gid=0#gid=0',
