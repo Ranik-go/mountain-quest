@@ -95,7 +95,7 @@ export function Checkpoint1({ data, update, errors, onContinue, onBack }: StepPr
   )
 }
 
-export function Checkpoint2({ data, update, onContinue, onBack }: StepProps) {
+export function Checkpoint2({ data, update, errors, onContinue, onBack }: StepProps) {
   return (
     <CheckpointShell
       index={2}
@@ -110,30 +110,35 @@ export function Checkpoint2({ data, update, onContinue, onBack }: StepProps) {
         label="Where do you usually start your day? (e.g., A place, a habit, a first stop…)"
         value={data.day_start_place}
         onChange={(v) => update('day_start_place', v)}
+        error={errors.day_start_place}
       />
       <TextField
         id="personal_base"
         label="What place feels like your personal base? (e.g., Your corner of campus)"
         value={data.personal_base}
         onChange={(v) => update('personal_base', v)}
+        error={errors.personal_base}
       />
       <TextField
         id="news_source"
         label="How do you hear about campus news? (e.g., Groups, friends, notice boards…)"
         value={data.news_source}
         onChange={(v) => update('news_source', v)}
+        error={errors.news_source}
       />
       <TextField
         id="busy_trigger"
         label="What makes your day feel busy?"
         value={data.busy_trigger}
         onChange={(v) => update('busy_trigger', v)}
+        error={errors.busy_trigger}
       />
       <TextField
         id="stay_on_track"
         label="What helps you stay on track?"
         value={data.stay_on_track}
         onChange={(v) => update('stay_on_track', v)}
+        error={errors.stay_on_track}
       />
     </CheckpointShell>
   )
@@ -180,6 +185,7 @@ export function Checkpoint3({ data, update, errors, onContinue, onBack }: StepPr
         label="What is your favourite eating spot in or near campus? (e.g., Himalayan Cafe, Monal Canteen, Nescafe, etc.)"
         value={data.food_spot}
         onChange={(v) => update('food_spot', v)}
+        error={errors.food_spot}
       />
       <ChipInput
         id="clubs"
@@ -187,6 +193,7 @@ export function Checkpoint3({ data, update, errors, onContinue, onBack }: StepPr
         hint="Add as many as you like — press Enter after each."
         values={data.clubs}
         onChange={(v) => update('clubs', v)}
+        error={errors.clubs}
         placeholder="Add a club and press Enter"
       />
     </CheckpointShell>
@@ -225,12 +232,14 @@ export function Checkpoint4({ data, update, errors, onContinue, onBack }: StepPr
         label="Which course is your toughest climb this semester?"
         value={data.toughest_course}
         onChange={(v) => update('toughest_course', v)}
+        error={errors.toughest_course}
       />
       <TextArea
         id="group_assignment_style"
         label="How do you usually handle group assignments?"
         value={data.group_assignment_style}
         onChange={(v) => update('group_assignment_style', v)}
+        error={errors.group_assignment_style}
         rows={3}
       />
       <TextField
@@ -238,12 +247,14 @@ export function Checkpoint4({ data, update, errors, onContinue, onBack }: StepPr
         label="Who helps you when you get stuck?"
         value={data.help_source}
         onChange={(v) => update('help_source', v)}
+        error={errors.help_source}
       />
       <TextField
         id="semester_word"
         label="What word describes your current semester? (e.g., One word)"
         value={data.semester_word}
         onChange={(v) => update('semester_word', v)}
+        error={errors.semester_word}
       />
       <TextField
         id="questing_pack_gear"
@@ -251,6 +262,7 @@ export function Checkpoint4({ data, update, errors, onContinue, onBack }: StepPr
         hint="The tools and software you can't survive the semester without — AutoCAD, MATLAB, SPSS, Adobe etc."
         value={data.questing_pack_gear}
         onChange={(v) => update('questing_pack_gear', v)}
+        error={errors.questing_pack_gear}
       />
       <TextField
         id="dream_kingdom"
@@ -258,6 +270,7 @@ export function Checkpoint4({ data, update, errors, onContinue, onBack }: StepPr
         hint="The company or org you'd love to work for someday."
         value={data.dream_kingdom}
         onChange={(v) => update('dream_kingdom', v)}
+        error={errors.dream_kingdom}
       />
     </CheckpointShell>
   )
@@ -266,6 +279,7 @@ export function Checkpoint4({ data, update, errors, onContinue, onBack }: StepPr
 export function Checkpoint5({
   data,
   update,
+  errors,
   onContinue,
   onBack,
   submitting = false,
@@ -286,6 +300,7 @@ export function Checkpoint5({
         label="If your IIT Mandi journey were a quest, what kind of traveler would you be — the explorer, the strategist, the lone climber, the helper, or the surprise wildcard? Why? (e.g., Take your time. There are no wrong answers on this trail.)"
         value={data.summit_reflection}
         onChange={(v) => update('summit_reflection', v)}
+        error={errors.summit_reflection}
         rows={6}
       />
     </CheckpointShell>
