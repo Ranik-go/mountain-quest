@@ -3,8 +3,6 @@
 import { QUEST_CONFIG, type QuestData } from '@/lib/quest'
 
 export function CompleteScreen({ data }: { data: QuestData }) {
-  const sheetUrl = QUEST_CONFIG.googleSheetUrl
-
   return (
     <section className="flex flex-col">
       <p className="text-xs font-medium uppercase tracking-[0.24em] text-accent">
@@ -25,21 +23,6 @@ export function CompleteScreen({ data }: { data: QuestData }) {
         <p className="mt-3 font-serif text-2xl text-foreground">
           {QUEST_CONFIG.summitLocation}
         </p>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          If you have not yet chosen your date and time slot, or wish to verify your reservation, you can access the official reservation sheet at any time:
-        </p>
-
-        <div className="mt-6">
-          <a
-            href={sheetUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground shadow transition-colors hover:bg-accent/90"
-          >
-            <span>Open Google Sheets Reservation Link</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
       </div>
 
       <p className="mt-8 text-sm text-muted-foreground">
